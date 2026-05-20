@@ -1,0 +1,124 @@
+<main class="site-shell">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero__image" src="/assets/fitness/club-hero.png" [alt]="copy().heroImageAlt" />
+
+    <header class="topbar" [attr.aria-label]="copy().mainNavigationLabel">
+      <a class="brand" href="#hero-title" [attr.aria-label]="copy().homeLabel">
+        <span class="brand__mark">FH</span>
+        <span>Fit Harbor</span>
+      </a>
+
+      <div class="topbar__actions">
+        <nav class="nav-links" [attr.aria-label]="copy().sectionNavigationLabel">
+          <a href="#services">{{ copy().servicesNav }}</a>
+          <a href="#pricing">{{ copy().pricingNav }}</a>
+          <a href="#visit">{{ copy().visitNav }}</a>
+        </nav>
+
+        <div class="language-switcher" [attr.aria-label]="copy().languageSwitcherLabel">
+          @for (language of languages; track language.code) {
+            <button
+              class="language-switcher__button"
+              type="button"
+              [class.language-switcher__button--active]="selectedLanguage() === language.code"
+              [attr.aria-pressed]="selectedLanguage() === language.code"
+              [attr.aria-label]="language.label"
+              [title]="language.label"
+              (click)="selectLanguage(language.code)"
+            >
+              <span aria-hidden="true">{{ language.flag }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    </header>
+
+    <div class="hero__content">
+      <p class="eyebrow">{{ copy().heroEyebrow }}</p>
+      <h1 id="hero-title">Fit Harbor</h1>
+      <p class="hero__lead">{{ copy().heroLead }}</p>
+
+      <div class="hero__actions" [attr.aria-label]="copy().heroActionsLabel">
+        <a class="button button--primary" href="#pricing">{{ copy().viewPlansAction }}</a>
+        <a class="button button--secondary" href="#services">{{ copy().exploreServicesAction }}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro-band" [attr.aria-label]="copy().highlightsLabel">
+    <div class="stat">
+      <strong>4+</strong>
+      <span>{{ copy().trainingZonesStat }}</span>
+    </div>
+    <div class="stat">
+      <strong>$29</strong>
+      <span>{{ copy().starterMembershipsStat }}</span>
+    </div>
+    <div class="stat">
+      <strong>7 days</strong>
+      <span>{{ copy().weeklyAccessStat }}</span>
+    </div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="section__header">
+      <p class="eyebrow">{{ copy().servicesEyebrow }}</p>
+      <h2 id="services-title">{{ copy().servicesTitle }}</h2>
+      <p>{{ copy().servicesLead }}</p>
+    </div>
+
+    <div class="service-grid">
+      @for (service of copy().services; track service.title) {
+        <article class="service-card">
+          <img [src]="service.imageUrl" [alt]="service.imageAlt" />
+          <div class="service-card__body">
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="pricing-band" id="pricing" aria-labelledby="pricing-title">
+    <div>
+      <p class="eyebrow">{{ copy().pricingEyebrow }}</p>
+      <h2 id="pricing-title">{{ copy().pricingTitle }}</h2>
+      <p>{{ copy().pricingLead }}</p>
+    </div>
+
+    <div class="price-panel" [attr.aria-label]="copy().starterPriceLabel">
+      <span class="price-panel__label">{{ copy().starterPlan }}</span>
+      <strong>$29</strong>
+      <span class="price-panel__period">{{ copy().perMonth }}</span>
+      <a class="button button--dark" href="#visit">{{ copy().bookTourAction }}</a>
+    </div>
+  </section>
+
+  <section class="section section--compact" aria-labelledby="benefits-title">
+    <div class="section__header">
+      <p class="eyebrow">{{ copy().benefitsEyebrow }}</p>
+      <h2 id="benefits-title">{{ copy().benefitsTitle }}</h2>
+    </div>
+
+    <div class="benefit-grid">
+      @for (benefit of copy().benefits; track benefit.label) {
+        <article class="benefit">
+          <h3>{{ benefit.label }}</h3>
+          <p>{{ benefit.detail }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="visit-band" id="visit" aria-labelledby="visit-title">
+    <div>
+      <p class="eyebrow">{{ copy().visitEyebrow }}</p>
+      <h2 id="visit-title">{{ copy().visitTitle }}</h2>
+      <p>{{ copy().visitLead }}</p>
+    </div>
+    <a class="button button--primary" href="mailto:hello@fitharbor.example">
+      {{ copy().scheduleVisitAction }}
+    </a>
+  </section>
+</main>
